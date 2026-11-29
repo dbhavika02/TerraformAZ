@@ -9,6 +9,25 @@ output "rgname" {
 #   value = azurerm_resource_group.example[*].name
 # }
 
-output "storage_name" {
-  value = [for i in azurerm_storage_account.example : i.name]
+# output "storage_name" {
+#   value = [for i in azurerm_storage_account.example : i.name]
+# }
+
+
+# Output the security rules
+output "security_rules" {
+  value = azurerm_network_security_group.example.security_rule
+}
+
+output "env" {
+  value = var.environment
+}
+
+
+output "demo" {
+  value = [for count in local.nsg_rules : count.description]
+}
+
+output "splat" {
+  value = local.nsg_rules[*].allow_http.description
 }

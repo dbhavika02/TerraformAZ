@@ -11,7 +11,7 @@ variable "location" {
 variable "environment" {
   type        = string
   description = "The env type"
-  default     = "prod"
+  default     = "dev"
 }
 
 variable "storage_disk" {
