@@ -39,3 +39,15 @@ output "rgname" {
 output "Storage_name" {
   value = azurerm_storage_account.example.name
 }
+
+output "nsg_rules_name" {
+  value = local.nsg_rule_names
+}
+
+output "nsg_rules" {
+  value = local.nsg_rules
+}
+
+output "security_name" {
+  value = azurerm_network_security_group.example.name
+}

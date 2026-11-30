@@ -114,3 +114,14 @@ variable "storage_account_name" {
   description = "Name of storage acc"
   default     = "techlearning with! Bhavika should be formatted"
 }
+
+variable "environment" {
+  type        = string
+  description = "The env type"
+  default     = "dev"
+}
+
+variable "allowed_ports" {
+  type    = string
+  default = "80,443,8080,3306"
+}
