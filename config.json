@@ -1,0 +1,10 @@
+
+{
+  "environment": "dev",
+  "region": "eastus",
+  "project": "terraform-demo",
+  "instance_count": 3,
+  "instance_type": "Standard_B2s",
+  "enable_monitoring": true,
+  "tags": ["dev", "terraform", "azure"]
+}

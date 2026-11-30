@@ -118,10 +118,57 @@ variable "storage_account_name" {
 variable "environment" {
   type        = string
   description = "The env type"
-  default     = "dev"
+  validation {
+    condition     = contains(["dev", "staging", "prod"], var.environment)
+    error_message = "Invalid Environment"
+  }
+  default = "dev"
 }
 
 variable "allowed_ports" {
   type    = string
   default = "80,443,8080,3306"
+}
+
+variable "vm_sizes" {
+  type = map(string)
+  default = {
+    "dev"     = "standard_D2s_v3",
+    "staging" = "standard_D4sv3",
+    "prod"    = "standard_D8sv3"
+  }
+}
+
+variable "vm_size" {
+  type    = string
+  default = "standard_D2s_v3"
+  validation {
+    condition     = length(var.vm_size) >= 2 && length(var.vm_size) <= 20
+    error_message = "The vm size must be b/w 2 and 20 chracters"
+  }
+  validation {
+    condition     = strcontains(lower(var.vm_size), "standard")
+    error_message = "The vm size should contain standard "
+  }
+}
+
+variable "backup_name" {
+  default = "test_backup"
+  type    = string
+  validation {
+    condition     = endswith(var.backup_name, "_backup")
+    error_message = "Backup should ends with _backup"
+  }
+}
+
+variable "credential" {
+  default   = "xyz123"
+  type      = string
+  sensitive = true
+}
+
+
+variable "monthly_costs" {
+  type    = list(number)
+  default = [-50, 100, 75, 200]
 }
